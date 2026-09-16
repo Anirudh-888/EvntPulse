@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { clubsApi } from '../../services/api';
 import { EventGrid } from '../../components/events/EventGrid';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { getClubLogo, handleClubLogoError } from '../../utils/clubLogos';
 import { Building, User, Calendar, ArrowLeft } from 'lucide-react';
 
 export const ClubDetails = () => {
@@ -17,7 +18,7 @@ export const ClubDetails = () => {
       try {
         const [clubRes, eventsRes] = await Promise.all([
           clubsApi.getById(id),
-          clubsApi.getEvents(id),
+          clubsApi.getClubEvents(id),
         ]);
         setClub(clubRes.data);
         setEvents(eventsRes.data);
@@ -27,10 +28,14 @@ export const ClubDetails = () => {
         setLoading(false);
       }
     };
+
     fetchData();
   }, [id]);
 
-  if (loading) return <LoadingSpinner size="lg" message="Loading club details..." />;
+  if (loading) {
+    return <LoadingSpinner size="lg" message="Loading campus club..." />;
+  }
+
   if (!club) {
     return (
       <div className="text-center py-16">
@@ -59,9 +64,10 @@ export const ClubDetails = () => {
       {/* Club Hero Card */}
       <div className="rounded-3xl glass-card border border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
         <img
-          src={club.logo_url || 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=200'}
+          src={getClubLogo(club)}
           alt={club.name}
-          className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-2 ring-indigo-500/40 shadow-xl shrink-0"
+          className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-contain bg-slate-900 p-2 ring-2 ring-indigo-500/40 shadow-xl shrink-0"
+          onError={handleClubLogoError}
         />
         <div className="space-y-2 text-center sm:text-left flex-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold border border-indigo-500/20">

@@ -53,7 +53,7 @@ def seed_database(drop_existing: bool = True):
             "name": "Software Development Club MVJCE",
             "email": "sdc@mvjce.edu.in",
             "desc": "Official software development and competitive programming hub of MVJCE. Building production-grade apps, open-source projects, and full-stack solutions.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\sdc.png",
+            "logo": "/clubs/sdc.png",
             "category": EventCategory.TECHNOLOGY,
             "dept": "Computer Science & Engineering"
         },
@@ -61,7 +61,7 @@ def seed_database(drop_existing: bool = True):
             "name": "Google Developers Club MVJCE",
             "email": "gdc@mvjce.edu.in",
             "desc": "Fostering developer innovation, Google Cloud technologies, Android development, and machine learning workshops at MVJCE.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\gdg.png",
+            "logo": "/clubs/gdg.png",
             "category": EventCategory.TECHNOLOGY,
             "dept": "Information Science & Engineering"
         },
@@ -69,7 +69,7 @@ def seed_database(drop_existing: bool = True):
             "name": "AWS Student Builder Club MVJCE",
             "email": "aws.club@mvjce.edu.in",
             "desc": "Empowering students in cloud computing, serverless architectures, DevOps, AWS certifications, and cloud architecture challenges.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\aws.jpg",
+            "logo": "/clubs/aws.jpg",
             "category": EventCategory.TECHNOLOGY,
             "dept": "Computer Science & Engineering"
         },
@@ -77,7 +77,7 @@ def seed_database(drop_existing: bool = True):
             "name": "TedX Club MVJCE",
             "email": "tedx@mvjce.edu.in",
             "desc": "Spreading ideas worth sharing. Organizing official independently organized TEDx talks, inspirational keynotes, and thought leadership forums.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\tedx.png",
+            "logo": "/clubs/tedx.png",
             "category": EventCategory.SEMINAR,
             "dept": "Humanities & Sciences"
         },
@@ -85,7 +85,7 @@ def seed_database(drop_existing: bool = True):
             "name": "NIC Club MVJCE",
             "email": "nic@mvjce.edu.in",
             "desc": "National Informatics and Robotics cell at MVJCE. Advancing embedded hardware, IoT innovations, autonomous micro-systems, and cybersecurity.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\nic.png",
+            "logo": "/clubs/nic.png",
             "category": EventCategory.TECHNOLOGY,
             "dept": "Electronics & Communication"
         },
@@ -93,7 +93,7 @@ def seed_database(drop_existing: bool = True):
             "name": "Raagabhinaya Club MVJCE",
             "email": "raagabhinaya@mvjce.edu.in",
             "desc": "The premier drama, street play (Nukkad Natak), theatrical production, and expressive performing arts society of MVJCE.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\raaga.png",
+            "logo": "/clubs/raaga.png",
             "category": EventCategory.CULTURAL,
             "dept": "Cultural Arts"
         },
@@ -101,7 +101,7 @@ def seed_database(drop_existing: bool = True):
             "name": "Dhwani Club MVJCE",
             "email": "dhwani@mvjce.edu.in",
             "desc": "The official music and acoustic society of MVJCE. Fostering vocal ensembles, instrumental bands, fusion performances, and live campus concerts.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\dhwani.png",
+            "logo": "/clubs/dhwani.png",
             "category": EventCategory.CULTURAL,
             "dept": "Music & Performing Arts"
         },
@@ -109,7 +109,7 @@ def seed_database(drop_existing: bool = True):
             "name": "Saahitya Club MVJCE",
             "email": "saahitya@mvjce.edu.in",
             "desc": "Celebrating literary arts, creative writing, poetry slams, debates, book clubs, and linguistic heritage at MVJCE.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\saahitya.jpg",
+            "logo": "/clubs/saahitya.jpg",
             "category": EventCategory.CULTURAL,
             "dept": "Languages & Literature"
         },
@@ -117,7 +117,7 @@ def seed_database(drop_existing: bool = True):
             "name": "Toastmasters Club MVJCE",
             "email": "toastmasters@mvjce.edu.in",
             "desc": "Empowering students in public speaking, impromptu table topics, leadership dynamics, and executive communication excellence.",
-            "logo": "C:\SDC Mini Startup\EvntPulse\frontend\public\clubs\toastmasters.png",
+            "logo": "/clubs/toastmasters.png",
             "category": EventCategory.SEMINAR,
             "dept": "Professional Development"
         },

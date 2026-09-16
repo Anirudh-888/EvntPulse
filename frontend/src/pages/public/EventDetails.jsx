@@ -11,6 +11,7 @@ import { PollCard } from '../../components/polls/PollCard';
 import { FeedbackCard } from '../../components/feedback/FeedbackCard';
 import { FeedbackModal } from '../../components/feedback/FeedbackModal';
 import { RatingDistribution } from '../../components/feedback/RatingDistribution';
+import { getClubLogo, handleClubLogoError } from '../../utils/clubLogos';
 import {
   Calendar,
   Clock,
@@ -18,11 +19,11 @@ import {
   Users,
   Building,
   CheckCircle2,
-  Ticket as TicketIcon,
-  MessageSquare,
-  Star,
+  AlertTriangle,
   ArrowLeft,
-  AlertCircle
+  Share2,
+  Ticket as TicketIcon,
+  Sparkles,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -174,10 +175,15 @@ export const EventDetails = () => {
             {event.club && (
               <Link
                 to={`/clubs/${event.club_id}`}
-                className="inline-flex items-center gap-2 mt-2 text-sm text-indigo-300 hover:text-indigo-200 font-semibold drop-shadow"
+                className="inline-flex items-center gap-2 mt-2 text-sm text-indigo-300 hover:text-indigo-200 font-semibold drop-shadow bg-slate-950/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-slate-700/60 w-fit"
               >
-                <Building className="w-4 h-4" />
-                Hosted by {event.club.name}
+                <img
+                  src={getClubLogo(event.club)}
+                  alt={event.club.name}
+                  className="w-5 h-5 rounded-md object-contain bg-slate-900 p-0.5 shrink-0"
+                  onError={handleClubLogoError}
+                />
+                <span>Hosted by {event.club.name}</span>
               </Link>
             )}
           </div>

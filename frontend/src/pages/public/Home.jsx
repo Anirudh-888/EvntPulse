@@ -5,6 +5,7 @@ import { EventGrid } from '../../components/events/EventGrid';
 import { SearchBar } from '../../components/events/SearchBar';
 import { FilterBar } from '../../components/events/FilterBar';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { getClubLogo, handleClubLogoError } from '../../utils/clubLogos';
 import {
   Activity,
   Sparkles,
@@ -163,9 +164,10 @@ export const Home = () => {
               className="p-4 rounded-2xl glass-card border border-slate-800 hover:border-indigo-500/40 transition-all flex items-center gap-4 group"
             >
               <img
-                src={club.logo_url || 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=100'}
+                src={getClubLogo(club)}
                 alt={club.name}
-                className="w-12 h-12 rounded-xl object-cover ring-1 ring-slate-700 group-hover:scale-105 transition-transform shrink-0"
+                className="w-12 h-12 rounded-xl object-contain bg-slate-900 p-1 ring-1 ring-slate-700 group-hover:scale-105 transition-transform shrink-0"
+                onError={handleClubLogoError}
               />
               <div className="flex-1 min-w-0">
                 <h4 className="text-sm font-bold text-slate-200 group-hover:text-indigo-300 transition-colors truncate">

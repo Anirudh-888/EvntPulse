@@ -12,7 +12,15 @@ def _get_default_database_url() -> str:
             return "sqlite:////home/data/evntpulse.db"
         except Exception:
             pass
-    return "sqlite:///./evntpulse.db"
+    # Locate canonical evntpulse.db in backend or project root
+    backend_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    backend_db = os.path.join(backend_dir, "evntpulse.db")
+    root_db = os.path.join(os.path.dirname(backend_dir), "evntpulse.db")
+    if os.path.exists(backend_db):
+        return f"sqlite:///{backend_db}"
+    if os.path.exists(root_db):
+        return f"sqlite:///{root_db}"
+    return f"sqlite:///{backend_db}"
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "EvntPulse"

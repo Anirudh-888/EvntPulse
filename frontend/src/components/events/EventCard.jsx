@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Users, ArrowUpRight } from 'lucide-react';
 import { StatusBadge } from '../ui/StatusBadge';
+import { getClubLogo, handleClubLogoError } from '../../utils/clubLogos';
 
 export const EventCard = ({ event }) => {
   const startDate = new Date(event.start_time);
@@ -42,10 +43,16 @@ export const EventCard = ({ event }) => {
           <StatusBadge status={event.status} size="sm" />
         </div>
 
-        {/* Club Label */}
+        {/* Club Label with Official Logo */}
         {event.club && (
-          <div className="absolute bottom-2.5 left-3 flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-200 drop-shadow-md">
+          <div className="absolute bottom-2.5 left-3 flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded-lg border border-slate-800/80 max-w-[85%]">
+            <img
+              src={getClubLogo(event.club)}
+              alt={event.club.name}
+              className="w-4 h-4 rounded-md object-contain bg-slate-900 shrink-0"
+              onError={handleClubLogoError}
+            />
+            <span className="text-[11px] font-semibold text-slate-200 drop-shadow-md truncate">
               {event.club.name}
             </span>
           </div>

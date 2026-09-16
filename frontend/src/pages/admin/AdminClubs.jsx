@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { clubsApi } from '../../services/api';
 import { useNotification } from '../../context/NotificationContext';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { getClubLogo, handleClubLogoError } from '../../utils/clubLogos';
 import { Flag, ArrowRight, Mail, Plus, Building, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -101,9 +102,10 @@ export const AdminClubs = () => {
           <div key={c.id} className="p-4 sm:p-5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={c.logo_url || 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=100'}
+                src={getClubLogo(c)}
                 alt={c.name}
-                className="w-12 h-12 rounded-xl object-cover ring-1 ring-slate-700 shrink-0"
+                className="w-12 h-12 rounded-xl object-contain bg-slate-900 p-1 ring-1 ring-slate-700 shrink-0"
+                onError={handleClubLogoError}
               />
               <div>
                 <div className="flex items-center gap-2">

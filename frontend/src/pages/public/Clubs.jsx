@@ -4,6 +4,7 @@ import { clubsApi } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { getClubLogo, handleClubLogoError } from '../../utils/clubLogos';
 import { Building, Mail, Users, ArrowRight, Plus, Search, ShieldCheck } from 'lucide-react';
 
 export const Clubs = () => {
@@ -125,9 +126,10 @@ export const Clubs = () => {
             <div className="space-y-3">
               <div className="flex items-start gap-3.5">
                 <img
-                  src={club.logo_url || 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=100'}
+                  src={getClubLogo(club)}
                   alt={club.name}
-                  className="w-12 h-12 rounded-xl object-cover ring-1 ring-slate-700 shrink-0"
+                  className="w-12 h-12 rounded-xl object-contain bg-slate-900 p-1 ring-1 ring-slate-700 shrink-0"
+                  onError={handleClubLogoError}
                 />
                 <div className="flex-1 min-w-0">
                   <h3 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors truncate">
